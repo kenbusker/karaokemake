@@ -54,7 +54,8 @@ async function renderVideo(){if(!v.src)return alert('Hãy chọn video trước.
  const oldRenderWords=renderWords;renderWords=function(){oldRenderWords();renderAll()};
  document.addEventListener('keydown',e=>{if(e.target&&['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}else if(e.key==='Delete'&&selected>=0){e.preventDefault();const w=words[selected];saveHistory();w.time=null;w.startTime=null;w.endTime=null;lastSnapshot=snap();renderAll()}});
  renderAll();
-}// Resizable three-column workspace. Drag either divider; double-click to reset.
+})();
+// Resizable three-column workspace. Drag either divider; double-click to reset.
 (function initWorkspaceResizing(){
  const grid=document.querySelector('.workspace');
  if(!grid)return;
